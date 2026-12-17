@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types'
+import { useState } from 'react'
 import CourseTag from './CourseTag'
 import StatBadge from './StatBadge'
 
@@ -10,11 +11,23 @@ export interface StudentCardProps {
   major: string
   credits: number
   courses: { courseName: string; color: string }[]
+  onFavoriteChange: (id: string, isFavorite: boolean) => void
 }
 
-export default function StudentCard({ name, id, avatar, gpa, major, credits, courses }: StudentCardProps) {
+export default function StudentCard({ name, id, avatar, gpa, major, credits, courses, onFavoriteChange }: StudentCardProps) {
+  const [isFavorite, setIsFavorite] = useState(false)
+
+  function toggleFavorite() {
+    const nextFavorite = !isFavorite
+    setIsFavorite(nextFavorite)
+    onFavoriteChange(id, nextFavorite)
+  }
+
   return (
     <article className="student-card">
+      <button className={`favorite-button${isFavorite ? ' favorite-button--active' : ''}`} type="button" onClick={toggleFavorite} aria-pressed={isFavorite}>
+        {isFavorite ? '★ Favorited' : '☆ Add favorite'}
+      </button>
       <div className="student-card__top">
         <img className="student-avatar" src={avatar} alt={`${name} avatar`} />
         <div><h3>{name}</h3><p className="student-id">ID {id}</p></div>
@@ -40,4 +53,5 @@ StudentCard.propTypes = {
     courseName: PropTypes.string.isRequired,
     color: PropTypes.string.isRequired,
   }).isRequired).isRequired,
+  onFavoriteChange: PropTypes.func.isRequired,
 }
