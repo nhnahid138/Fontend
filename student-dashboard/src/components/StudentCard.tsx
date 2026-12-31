@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types'
-import { useState } from 'react'
+import { useStudents } from '../contexts/StudentContext'
 import CourseTag from './CourseTag'
 import StatBadge from './StatBadge'
 
@@ -11,23 +11,20 @@ export interface StudentCardProps {
   major: string
   credits: number
   courses: { courseName: string; color: string }[]
-  onFavoriteChange: (id: string, isFavorite: boolean) => void
+  isFavorite: boolean
 }
 
-export default function StudentCard({ name, id, avatar, gpa, major, credits, courses, onFavoriteChange }: StudentCardProps) {
-  const [isFavorite, setIsFavorite] = useState(false)
+export default function StudentCard({ name, id, avatar, gpa, major, credits, courses, isFavorite }: StudentCardProps) {
+  const { toggleFavorite: updateFavorite, removeStudent } = useStudents()
 
-  function toggleFavorite() {
-    const nextFavorite = !isFavorite
-    setIsFavorite(nextFavorite)
-    onFavoriteChange(id, nextFavorite)
-  }
+  function toggleFavorite() { updateFavorite(id) }
 
   return (
     <article className="student-card">
       <button className={`favorite-button${isFavorite ? ' favorite-button--active' : ''}`} type="button" onClick={toggleFavorite} aria-pressed={isFavorite}>
         {isFavorite ? '★ Favorited' : '☆ Add favorite'}
       </button>
+      <button type="button" className="remove-button" onClick={() => removeStudent(id)} aria-label={`Remove ${name}`}>Remove Student</button>
       <div className="student-card__top">
         <img className="student-avatar" src={avatar} alt={`${name} avatar`} />
         <div><h3>{name}</h3><p className="student-id">ID {id}</p></div>
@@ -53,5 +50,5 @@ StudentCard.propTypes = {
     courseName: PropTypes.string.isRequired,
     color: PropTypes.string.isRequired,
   }).isRequired).isRequired,
-  onFavoriteChange: PropTypes.func.isRequired,
+  isFavorite: PropTypes.bool.isRequired,
 }

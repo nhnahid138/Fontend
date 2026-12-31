@@ -26,6 +26,15 @@
   --space-6: 32px;
   --radius: 14px;
 }
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-text: #edf0f7;
+  --color-muted: #aab1c2;
+  --color-border: #394052;
+  --color-background: #171a23;
+  --color-surface: #222633;
+  --color-primary: #a99aff;
+}
 
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; min-height: 100vh; }

@@ -1,13 +1,9 @@
-import PropTypes from 'prop-types'
+import { useStudents } from '../contexts/StudentContext'
 
 export type SortOrder = 'default' | 'name' | 'gpa'
 
-export interface SortControlsProps {
-  sortOrder: SortOrder
-  onSortChange: (sortOrder: SortOrder) => void
-}
-
-export default function SortControls({ sortOrder, onSortChange }: SortControlsProps) {
+export default function SortControls() {
+  const { sortOrder, setSortOrder: onSortChange } = useStudents()
   return (
     <div className="sort-controls" aria-label="Sort students">
       <span>Sort:</span>
@@ -16,9 +12,4 @@ export default function SortControls({ sortOrder, onSortChange }: SortControlsPr
       <button className={sortOrder === 'gpa' ? 'selected' : ''} onClick={() => onSortChange('gpa')}>GPA (High–Low)</button>
     </div>
   )
-}
-
-SortControls.propTypes = {
-  sortOrder: PropTypes.oneOf(['default', 'name', 'gpa']).isRequired,
-  onSortChange: PropTypes.func.isRequired,
 }
